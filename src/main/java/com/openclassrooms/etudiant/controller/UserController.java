@@ -27,11 +27,11 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
-    @PostMapping("/api/login")
-    public ResponseEntity<?> login(LoginRequestDTO loginRequestDTO) {
-        String jwtToken = userService.login(loginRequestDTO.getLogin(), loginRequestDTO.getPassword());
-        return ResponseEntity.ok(jwtToken);
-    }
 
+    @PostMapping("/api/login")
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDTO loginRequestDTO) {
+    String jwtToken = userService.login(loginRequestDTO.getLogin(), loginRequestDTO.getPassword());
+    return ResponseEntity.ok(jwtToken);
+}
 
 }
